@@ -16,3 +16,31 @@ customer-segmentation/
 │── requirements.txt
 │── README.md
 │── .gitignore
+
+
+## 🚀 Features
+- Cleaned and scaled customer data  
+- Applied **K-Means clustering**  
+- Found the best number of clusters (Elbow + Silhouette)  
+- Saved tables with cluster info  
+- Saved plots of clusters and elbow curve
+
+- Install everything with:
+bash
+pip install -r requirements.txt
+
+Run the project with:
+python src/customer_segmentation.py
+
+
+📊 Outputs
+Tables: customer segments, WCSS values, silhouette scores, segment profiles
+Figures: elbow curve, customer cluster scatter plots
+
+📌 Business Insights
+From the clustering, we can see different types of shoppers:
+High income, high spending → premium customers who respond well to luxury offers.
+High income, low spending → potential customers to target with promotions.
+Low income, high spending → deal-driven shoppers who may like discounts.
+Low income, low spending → budget-conscious customers with limited spend.
+👉 These insights help businesses design better marketing campaigns and improve customer retention.
