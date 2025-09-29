@@ -1,46 +1,93 @@
-# Customer Segmentation Project  
+# Customer Segmentation — K-Means on Mall Customers
 
-This project applies **K-Means clustering** on mall customer data to segment shoppers by behavior.  
-It demonstrates the use of **unsupervised machine learning** and provides business insights for retail strategy.  
+Clusters customers using **Age**, **Annual Income (k$)**, and **Spending Score (1–100)**.  
+Saves optimal-k diagnostics (Elbow + Silhouette), labeled data, segment profiles, and charts.
 
 ---
 
-## 📂 Project Structure
+## Results (Plain English)
+
+- **Best k** is chosen by **silhouette score** (saved to `silhouette_scores.csv`).  
+- **Segment profiles** show avg Age, Income, Spending Score, and **Count** per cluster.  
+- Scatter plots reveal **income vs. spending** by cluster to guide targeting.
+
+📂 **Outputs**
+- `outputs/tables/elbow_wcss.csv` — inertia (WCSS) for k=1..10  
+- `outputs/tables/silhouette_scores.csv` — silhouette for k=2..9  
+- `outputs/tables/customer_segments.csv` — original rows + `Cluster`  
+- `outputs/tables/segment_profile.csv` — per-cluster means + size  
+- `outputs/figures/elbow_curve.png` — elbow method  
+- `outputs/figures/customer_clusters.png` — colored clusters (income vs. spending)  
+- `outputs/figures/segment_<k>.png` — one plot per segment
+
+---
+
+## Tech Stack
+
+- **Python**: pandas, matplotlib, scikit-learn  
+- **Pathlib** for folders, CSV in/out
+
+---
+
+## Repo Structure
 customer-segmentation/
-│── data/ # Input dataset (Mall_Customers.csv)
-│── outputs/
-│ ├── tables/ # Cluster outputs (e.g., customer_segments.csv, elbow_wcss.csv, segment_profile.csv)
-│ └── figures/ # Plots (e.g., customer_clusters.png, elbow_curve.png, etc.)
-│── src/
-│ ├── customer_segmentation.py
-│── requirements.txt
-│── README.md
-│── .gitignore
+├─ data/
+│ └─ Mall_Customers.csv
+├─ outputs/
+│ ├─ tables/
+│ │ ├─ elbow_wcss.csv
+│ │ ├─ silhouette_scores.csv
+│ │ ├─ customer_segments.csv
+│ │ └─ segment_profile.csv
+│ └─ figures/
+│ ├─ elbow_curve.png
+│ ├─ customer_clusters.png
+│ └─ segment_0.png … segment_N.png
+├─ src/
+│ └─ main.py
+├─ requirements.txt
+└─ README.md
 
 
-## 🚀 Features
-- Cleaned and scaled customer data  
-- Applied **K-Means clustering**  
-- Found the best number of clusters (Elbow + Silhouette)  
-- Saved tables with cluster info  
-- Saved plots of clusters and elbow curve
+---
 
-- Install everything with:
-bash
+## Quick Start
+
+```bash
+# 1) Clone
+git clone https://github.com/Mohamed254-pixel/customer-segmentation.git
+cd customer-segmentation
+# 2) Install deps
+python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+# 3) Run
+python src/main.py
+Input: data/Mall_Customers.csv
+Outputs: CSVs in outputs/tables/, charts in outputs/figures/
 
-Run the project with:
-python src/customer_segmentation.py
+How It Works (matches code)
+Load Mall_Customers.csv → select Age, Annual Income (k$), Spending Score (1-100).
+Scale features with StandardScaler.
+Elbow: loop k=1..10, store WCSS → elbow_wcss.csv + elbow_curve.png.
+Silhouette: loop k=2..9, store silhouette → silhouette_scores.csv.
+Choose k = argmax(silhouette).
+Fit KMeans(k) → assign Cluster to each customer → save customer_segments.csv.
+Profile clusters (means + count) → segment_profile.csv.
+Plot overall colored scatter + one PNG per segment.
 
+Business Use
+Identify high-value or promo-sensitive segments.
+Tailor offers by income/spending behavior.
+Size each group to plan budget and reach.
 
-📊 Outputs
-Tables: customer segments, WCSS values, silhouette scores, segment profiles
-Figures: elbow curve, customer cluster scatter plots
+Notes / Tips
 
-📌 Business Insights
-From the clustering, we can see different types of shoppers:
-High income, high spending → premium customers who respond well to luxury offers.
-High income, low spending → potential customers to target with promotions.
-Low income, high spending → deal-driven shoppers who may like discounts.
-Low income, low spending → budget-conscious customers with limited spend.
-👉 These insights help businesses design better marketing campaigns and improve customer retention.
+scikit-learn may warn about default n_init; you can set:
+KMeans(n_clusters=k, random_state=42, n_init=10)
+If your CSV has different column names, update the three feature columns in main.py.
+
+FAQ
+Can I use my own data? Yes — replace data/Mall_Customers.csv.
+Do I need SQL? No. All processing is in pandas/scikit-learn.
+How many clusters do I get? Automatically chosen via silhouette (k=2..9).
+License? MIT recommended.
